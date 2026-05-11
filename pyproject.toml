@@ -1,0 +1,23 @@
+[project]
+name = "atlas-companion"
+version = "0.1.0"
+description = "Score any sales transcript or cold email against the Closing Evidence Atlas. Tags every persuasion technique present + scores by posterior effect size."
+authors = [{name = "Marion Moranetz"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "anthropic>=0.40.0",
+  "click>=8.1.0",
+  "rich>=13.0",
+]
+
+[project.scripts]
+atlas-companion = "atlas_companion.cli:cli"
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["atlas_companion*"]
