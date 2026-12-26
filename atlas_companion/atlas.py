@@ -1,4 +1,4 @@
-"""Load the Closing Evidence Atlas technique library (mirror of outreach-lab/data/techniques.json)."""
+"""Load the technique list (same file as outreach-lab/data/techniques.json)."""
 
 from __future__ import annotations
 
@@ -7,39 +7,23 @@ from pathlib import Path
 from typing import Any
 
 _DATA_DIR = Path(__file__).resolve().parent / "data"
+_GROUPS = ("techniques", "techniques_without_posteriors", "fragile_techniques", "found_in_second_search", "empirical_deserts")
 
 
-def _load_raw() -> dict[str, Any]:
+def all_techniques() -> list[dict[str, Any]]:
     with (_DATA_DIR / "techniques.json").open() as f:
-        return json.load(f)
+        raw = json.load(f)
+    return [t for group in _GROUPS for t in raw.get(group, [])]
 
 
-def techniques_with_posteriors() -> list[dict[str, Any]]:
-    return _load_raw()["techniques"]
-
-
-def all_techniques_for_prompt() -> str:
-    """Compact technique list for prompt injection — includes posteriors and definitions for the 6 scored techniques, plus names+ids of the other 33."""
-    raw = _load_raw()
-    lines = ["## Techniques with current posteriors (use these for scoring):"]
-    for t in raw["techniques"]:
-        p = t["atlas_posterior"]
-        lines.append(
-            f"- {t['name']} (id={t['id']}, cluster={t['cluster']}): "
-            f"d={p['d_mu']} [CrI {p['ci_lower']}-{p['ci_upper']}], k={p['k_studies']}. "
-            f"{t['definition']}"
-        )
-    lines.append("\n## Other named techniques (tag-by-name only; no posterior to score):")
-    for population_key in ("techniques_without_posteriors", "fragile_techniques", "empirical_deserts"):
-        for t in raw.get(population_key, []):
-            lines.append(f"- {t['name']} (id={t['id']}, cluster={t.get('cluster','-')}, status={population_key})")
+def technique_list() -> str:
+    """One line per technique: name, id, what it is, and what the research says where I have a note."""
+    lines = []
+    for t in all_techniques():
+        line = f"- {t['name']} (id={t['id']})"
+        if t.get("definition"):
+            line += f": {t['definition']}"
+        if t.get("evidence_note"):
+            line += f" Research: {t['evidence_note']}"
+        lines.append(line)
     return "\n".join(lines)
-
-
-def get_technique(technique_id: str) -> dict[str, Any] | None:
-    raw = _load_raw()
-    for population_key in ("techniques", "techniques_without_posteriors", "fragile_techniques", "empirical_deserts"):
-        for t in raw.get(population_key, []):
-            if t["id"] == technique_id:
-                return t
-    return None

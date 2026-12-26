@@ -13,7 +13,7 @@ from . import score
 @click.group()
 @click.version_option()
 def cli() -> None:
-    """atlas-companion — score any sales text against the Closing Evidence Atlas."""
+    """Name the persuasion techniques in a piece of sales text."""
 
 
 @cli.command("score")
@@ -22,7 +22,7 @@ def cli() -> None:
 @click.option("--stdin", is_flag=True, help="Read text from stdin")
 @click.option("--text", "-t", default=None, help="Pass text directly on the command line")
 def cmd_score(filepath: Path | None, stdin: bool, text: str | None) -> None:
-    """Score a piece of sales text against the Atlas."""
+    """Name the techniques in a text and suggest a rewrite."""
     if filepath is not None:
         text = filepath.read_text()
     elif stdin:
@@ -31,16 +31,16 @@ def cmd_score(filepath: Path | None, stdin: bool, text: str | None) -> None:
         click.echo("Pass --file PATH, --stdin, or --text 'string'", err=True)
         raise SystemExit(2)
     if not text or not text.strip():
-        click.echo("Empty input — nothing to score.", err=True)
+        click.echo("The text is empty.", err=True)
         raise SystemExit(2)
     click.echo(score.run(text))
 
 
 @cli.command("techniques")
 def cmd_techniques() -> None:
-    """Print the Atlas technique library used for scoring."""
+    """Print the technique list."""
     from . import atlas
-    click.echo(atlas.all_techniques_for_prompt())
+    click.echo(atlas.technique_list())
 
 
 if __name__ == "__main__":
