@@ -36,14 +36,9 @@ Output (truncated):
 
 ## Why
 
-Most sales-training tools teach techniques without telling you which ones the literature actually supports. The Closing Evidence Atlas is a pre-registered Bayesian meta-analysis showing that:
+Most sales-training tools teach techniques without telling you which ones the literature actually supports. The [Closing Evidence Atlas](https://github.com/Moranetz/closing-evidence-atlas) searched for experiments behind 39 of them, and for many it found none. Several of its early results have since been corrected or withdrawn, so read its README before relying on a label here.
 
-- 6 named techniques have current posteriors with credible intervals excluding zero
-- 8 more have inclusion literature pending Phase 2 expansion
-- 10 are fragile (< 5 studies)
-- **15 are empirical deserts** — widely taught, ZERO peer-reviewed studies
-
-`atlas-companion` tells you which side of that line your text is on.
+`atlas-companion` tells you which techniques your text uses and what the atlas recorded for each.
 
 ## Install
 
