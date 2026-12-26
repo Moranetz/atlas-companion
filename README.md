@@ -20,12 +20,12 @@ Output (truncated):
 | # | Technique | Span | Posterior | Notes |
 |---|-----------|------|-----------|-------|
 | 1 | Gain framing | "Teams using this cut p99 from 412ms to 89ms in 11 days" | d=0.354 [CrI 0.280-0.429], k=9 | Specificity floor strong |
-| 2 | Assumptive close | "When would you want to start onboarding?" | no posterior — status: empirical_deserts | ⚠ technique has zero peer-reviewed studies under standard inclusion criteria |
+| 2 | Assumptive close | "When would you want to start onboarding?" | no posterior — status: fragile_techniques | ⚠ only one likely study found |
 
 ## Dimensional scores
 
 - Specificity (1-5): 4 — concrete numbers, real specifics
-- Evidence density (1-5): 2 — leans on assumptive close which has no peer-reviewed support
+- Evidence density (1-5): 2 — leans on assumptive close, where the search found only one likely study
 - Buyer-respect (1-5): 3 — could trim 20%
 
 ## Suggested re-write

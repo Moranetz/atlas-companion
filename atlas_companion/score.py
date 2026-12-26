@@ -22,7 +22,7 @@ Your task:
 - Don't over-tag. A single sentence rarely uses more than one technique cleanly.
 - For each tag, INCLUDE the verbatim span — quote it from the input.
 - Penalize fabricated specifics. If a number or claim looks made up (no plausible source), flag it as "specificity penalty: appears fabricated."
-- When the text uses an "empirical desert" technique (assumptive close, summary close, mirroring, etc.), flag it: "technique X has zero peer-reviewed empirical studies under standard inclusion criteria — proceed with epistemic humility."
+- When the text uses an "empirical desert" technique (summary close, Ben Franklin close, etc.), flag it: "two searches found no direct test of technique X — proceed with epistemic humility."
 
 # Output format — strict markdown
 
