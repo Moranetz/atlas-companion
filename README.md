@@ -1,6 +1,12 @@
 # atlas-companion
 
-Paste in a cold email, a call transcript or a LinkedIn message. It names the persuasion techniques in it, quotes the words that use them, and rewrites the weakest sentence.
+Put a number next to an opinion and people stop asking whose opinion it was.
+
+Paste in a cold email, a transcript or a message, and this tool lists the persuasion techniques in it with the words that use them. It says what to keep, what to change, and rewrites the weakest sentence.
+
+The first versions went further. They attached a strength to each technique, taken from my own review of sales research. The figures looked precise. Then the review turned out to be wrong in ways that mattered, and I withdrew them. Nothing in the tool's output would have told you that. The current version instructs the AI not to give any such number.
+
+It still rates how specific the text is and how well it respects the reader. Those ratings are one AI's reading, and they don't predict replies. The quotes are the part you can check for yourself, so I'd start there.
 
 ```bash
 git clone https://github.com/Moranetz/atlas-companion.git
@@ -21,9 +27,7 @@ You can also pass text with `--text "..."` or `--stdin`. `atlas-companion techni
 - What to keep and what to change
 - A rewrite of the weakest sentence
 
-An AI reads the text, so it can miss a technique or name the wrong one. The ratings are its opinion. They don't predict replies.
-
-Earlier versions scored your text with effect sizes from my [closing-evidence-atlas](https://github.com/Moranetz/closing-evidence-atlas). I withdrew those numbers in December 2026, and this version tells the AI not to state any.
+An AI reads the text, so it can miss a technique or name the wrong one. The withdrawn figures came from [closing-evidence-atlas](https://github.com/Moranetz/closing-evidence-atlas), and I pulled them in December 2026.
 
 ## Related
 
