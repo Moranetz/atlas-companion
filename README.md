@@ -1,7 +1,5 @@
 # atlas-companion
 
-Put a number next to an opinion and people stop asking whose opinion it was.
-
 Paste in a cold email, a transcript or a message, and this tool lists the persuasion techniques in it with the words that use them. It says what to keep, what to change, and rewrites the weakest sentence.
 
 The first versions went further. They attached a strength to each technique, taken from my own review of sales research. The figures looked precise. Then the review turned out to be wrong in ways that mattered, and I withdrew them. Nothing in the tool's output would have told you that. The current version instructs the AI not to give any such number.
